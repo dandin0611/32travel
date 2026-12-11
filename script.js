@@ -80,19 +80,41 @@ if (bookingForm) {
     const button = bookingForm.querySelector('button[type="submit"]');
     const pakaiPoin = data.get("pakai_poin") === "on";
 
-    const lines = [
-      "Halo Tri Two Rental, saya mau pesan mobil dengan sopir.",
-      "",
-      `Nama: ${data.get("nama")}`,
-      `Keperluan: ${data.get("layanan")}`,
-      `Paket: ${data.get("paket")}`,
-      `Jumlah hari: ${data.get("hari")}`,
-      `Tanggal berangkat: ${data.get("tanggal")}`,
-      `Jam berangkat: ${data.get("jam")}`,
-      `Titik jemput: ${data.get("jemput")}`,
-      `Tujuan: ${data.get("tujuan")}`,
-      `Catatan: ${data.get("catatan") || "-"}`,
-    ];
+    const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const tanggalRapi = (iso) => {
+      const [y, m, d] = String(iso).split("-").map(Number);
+      if (!y || !m || !d) return iso;
+      return `${HARI[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d} ${BULAN[m - 1]} ${y}`;
+    };
+    const hari = Number(data.get("hari")) || 1;
+
+    // Pesan WhatsApp: dikelompokkan, judul tebal (*teks* di WhatsApp), satu info per baris.
+    const susunPesan = (noPesanan) =>
+      [
+        "Halo Tri Two Rental, saya mau pesan mobil dengan sopir.",
+        "",
+        noPesanan ? `*PESANAN #${noPesanan}*` : "*PESANAN BARU*",
+        "",
+        "*Pemesan*",
+        `${data.get("nama")}`,
+        "",
+        "*Jadwal*",
+        `📅 ${tanggalRapi(data.get("tanggal"))}`,
+        `🕐 Jam ${String(data.get("jam")).replace(":", ".")} WIB`,
+        `⏳ ${hari} hari`,
+        "",
+        "*Rute*",
+        `📍 Jemput: ${data.get("jemput")}`,
+        `🏁 Tujuan: ${data.get("tujuan")}`,
+        "",
+        "*Layanan*",
+        `${data.get("layanan")}`,
+        `Paket ${data.get("paket")}`,
+        ...(pakaiPoin && noPesanan ? ["Mau pakai poin untuk potongan"] : []),
+        ...(data.get("catatan") ? ["", "*Catatan*", `${data.get("catatan")}`] : []),
+      ].join("\n");
+    let noPesanan = null;
 
     // Buka tab lebih dulu supaya tidak diblokir browser setelah menunggu server.
     const tab = window.open("", "_blank");
@@ -111,8 +133,7 @@ if (bookingForm) {
           catatan: data.get("catatan"),
           pakai_poin: pakaiPoin,
         });
-        lines.splice(1, 0, `No. pesanan: #${r.id}`);
-        if (pakaiPoin) lines.push("Saya mau pakai poin untuk potongan.");
+        noPesanan = r.id;
         msg.className = "msg wide is-ok";
         msg.innerHTML = `Pesanan #${r.id} tersimpan. Lihat di <a class="text-link" href="akun.html">Akun Saya</a>.`;
       } catch (e) {
@@ -123,7 +144,7 @@ if (bookingForm) {
       }
     }
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(susunPesan(noPesanan))}`;
     if (tab) tab.location.href = url;
     else window.location.href = url;
   });

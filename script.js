@@ -73,6 +73,9 @@ if (bookingForm) {
     }
   });
 
+  const tglInput = bookingForm.querySelector('[name="tanggal"]');
+  if (tglInput) tglInput.min = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+
   bookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(bookingForm);
@@ -89,7 +92,7 @@ if (bookingForm) {
     };
     const hari = Number(data.get("hari")) || 1;
 
-    // Pesan WhatsApp: dikelompokkan, judul tebal (*teks* di WhatsApp), satu info per baris.
+    // Pesan WhatsApp (tanpa emoji: emoji bisa rusak lewat link wa.me): dikelompokkan, judul tebal (*teks* di WhatsApp), satu info per baris.
     const susunPesan = (noPesanan) =>
       [
         "Halo Tri Two Rental, saya mau pesan mobil dengan sopir.",
@@ -100,17 +103,17 @@ if (bookingForm) {
         `${data.get("nama")}`,
         "",
         "*Jadwal*",
-        `📅 ${tanggalRapi(data.get("tanggal"))}`,
-        `🕐 Jam ${String(data.get("jam")).replace(":", ".")} WIB`,
-        `⏳ ${hari} hari`,
+        `Tanggal: ${tanggalRapi(data.get("tanggal"))}`,
+        `Jam: ${String(data.get("jam")).replace(":", ".")} WIB`,
+        `Lama sewa: ${hari} hari`,
         "",
         "*Rute*",
-        `📍 Jemput: ${data.get("jemput")}`,
-        `🏁 Tujuan: ${data.get("tujuan")}`,
+        `Jemput: ${data.get("jemput")}`,
+        `Tujuan: ${data.get("tujuan")}`,
         "",
         "*Layanan*",
         `${data.get("layanan")}`,
-        `Paket ${data.get("paket")}`,
+        `Paket: ${data.get("paket")}`,
         ...(pakaiPoin && noPesanan ? ["Mau pakai poin untuk potongan"] : []),
         ...(data.get("catatan") ? ["", "*Catatan*", `${data.get("catatan")}`] : []),
       ].join("\n");

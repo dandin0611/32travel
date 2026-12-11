@@ -32,10 +32,14 @@ export default handle(async (req, res) => {
   }
 
   if (a === "login") {
-    const wa = normWa(b.wa);
+    const masuk = String(b.wa || "").trim();
     const pw = String(b.password || "");
-    if (!wa || !pw) fail(400, "Isi nomor WhatsApp dan password.");
-    const [u] = await sql`select id, nama, wa, is_admin, pass_hash, gagal_login, kunci_sampai from users where wa = ${wa}`;
+    const email = masuk.includes("@") ? masuk.toLowerCase() : null;
+    const wa = email ? null : normWa(masuk);
+    if ((!wa && !email) || !pw) fail(400, "Isi nomor WhatsApp dan password.");
+    const [u] = email
+      ? await sql`select id, nama, wa, is_admin, pass_hash, gagal_login, kunci_sampai from users where lower(email) = ${email}`
+      : await sql`select id, nama, wa, is_admin, pass_hash, gagal_login, kunci_sampai from users where wa = ${wa}`;
     if (u?.kunci_sampai && new Date(u.kunci_sampai) > new Date()) {
       fail(429, "Terlalu banyak percobaan. Coba lagi 15 menit lagi.");
     }

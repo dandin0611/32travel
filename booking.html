@@ -3,47 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Booking | TriTwo Rental</title>
+    <title>Pesan | Tri Two Rental</title>
     <meta
       name="description"
-      content="Pesan rental mobil dengan sopir di Payakumbuh dan Kabupaten Lima Puluh Kota bersama TriTwo Rental."
+      content="Pesan rental mobil dengan sopir Tri Two Rental lewat WhatsApp. Siap 24 jam, berangkat dari Payakumbuh dan sekitarnya."
     />
-    <link rel="icon" type="image/png" href="assets/logo.png" />
-    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <meta name="theme-color" content="#073a31" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="TriTwo Rental">
-        <span class="brand-mark">
-          <img src="assets/logo_white.svg" alt="" />
-        </span>
-        <span>
-          <strong>TriTwo Rental</strong>
-          <small>Payakumbuh & Lima Puluh Kota</small>
-        </span>
+    <header class="site-header is-solid" id="siteHeader">
+      <a class="brand" href="index.html" aria-label="Tri Two Rental">
+        <img src="assets/logo-putih.svg" alt="Tri Two Rental" />
       </a>
 
-      <nav class="main-nav" aria-label="Navigasi utama">
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#paket">Paket</a>
+        <a href="index.html#cara-pesan">Cara Pesan</a>
         <a href="index.html#area">Area</a>
-        <a href="index.html#harga">Harga</a>
-        <a href="index.html#poin">Poin</a>
         <a href="booking.html">Pesan</a>
       </nav>
 
-      <a class="header-action" href="booking.html">Booking</a>
+      <div class="header-right">
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </header>
 
     <main>
       <section class="booking" id="pesan">
         <div class="booking-copy">
-          <p class="eyebrow">Booking</p>
-          <h2>Siapkan perjalanan berikutnya.</h2>
+          <h2>Siapkan perjalananmu.</h2>
           <p>
-            Tinggalkan detail sewa, titik jemput, dan tujuan agar tim TriTwo
-            Rental bisa menyiapkan mobil dan sopir terbaik untuk Anda.
+            Isi detailnya, lalu tekan tombol di bawah. Pesanmu langsung terbuka di WhatsApp
+            dan kami balas dengan jadwal serta harga.
           </p>
+          <p>
+            <strong>DP</strong> untuk mengunci jadwal. <strong>Pelunasan</strong> paling lambat sebelum mobil
+            berangkat dari base di hari H.
+          </p>
+          <p>Lebih suka chat langsung? <a class="text-link" href="https://wa.me/6282170276076" target="_blank" rel="noopener">WhatsApp 0821 7027 6076</a></p>
         </div>
 
         <form class="booking-form" id="bookingForm">
@@ -52,88 +60,101 @@
             <input type="text" name="nama" placeholder="Nama pemesan" required />
           </label>
           <label>
-            Layanan
+            Keperluan
             <select name="layanan" required>
-              <option value="Rental Harian">Rental Harian — Rp 500.000/hari (BBM penyewa)</option>
-              <option value="Antar Jemput Bandara Padang (BIM)">Antar Jemput Bandara Padang / BIM — Rp 600.000, BBM include</option>
-              <option value="Antar Jemput Bandara Pekanbaru (PKU)">Antar Jemput Bandara Pekanbaru / PKU — Rp 800.000, BBM include</option>
-              <option value="Wisata Keluarga">Wisata Keluarga</option>
-              <option value="Event / Keperluan Khusus">Event / Keperluan Khusus</option>
+              <option value="Antar jemput Bandara BIM Padang">Antar jemput Bandara BIM Padang</option>
+              <option value="Antar jemput Bandara Pekanbaru">Antar jemput Bandara Pekanbaru</option>
+              <option value="Wisata keluarga">Wisata keluarga</option>
+              <option value="Acara atau rombongan">Acara atau rombongan</option>
+              <option value="Keperluan lain">Keperluan lain</option>
             </select>
           </label>
           <label>
-            Tanggal
+            Paket
+            <select name="paket" required>
+              <option value="All in one (bensin dan tol termasuk)">All in one (bensin dan tol termasuk)</option>
+              <option value="Mobil dan sopir (bensin dan tol di luar harga)">Mobil dan sopir (bensin dan tol di luar harga)</option>
+              <option value="Belum tahu, minta saran">Belum tahu, minta saran</option>
+            </select>
+          </label>
+          <label>
+            Jumlah hari
+            <input type="number" name="hari" min="1" value="1" required />
+          </label>
+          <label>
+            Tanggal berangkat
             <input type="date" name="tanggal" required />
           </label>
           <label>
-            Titik Jemput
+            Jam berangkat
+            <input type="time" name="jam" required />
+          </label>
+          <label>
+            Titik jemput
             <input type="text" name="jemput" placeholder="Alamat atau patokan" required />
+          </label>
+          <label>
+            Tujuan
+            <input type="text" name="tujuan" placeholder="Mis. Bandara BIM, Bukittinggi" required />
           </label>
           <label class="wide">
             Catatan
             <textarea
               name="catatan"
               rows="4"
-              placeholder="Jam berangkat, jumlah penumpang, tujuan, atau kebutuhan khusus"
+              placeholder="Jumlah penumpang, nomor penerbangan, barang bawaan, atau kebutuhan lain"
             ></textarea>
           </label>
           <label class="wide checkbox-label">
             <input type="checkbox" name="setuju" required />
-            Saya telah membaca dan menyetujui <a href="#syarat">syarat & ketentuan</a> yang berlaku.
+            <span>Saya sudah membaca <a href="#syarat">syarat &amp; ketentuan</a>.</span>
           </label>
-          <button class="button primary wide" type="submit">Buat Pesan WhatsApp</button>
+          <button class="button primary wide" type="submit">Kirim lewat WhatsApp</button>
         </form>
       </section>
 
-      <section class="sk-inline" id="syarat">
-        <div class="sk-inline-inner">
-          <p class="eyebrow">Syarat & Ketentuan</p>
-          <h2>Ketentuan penggunaan layanan TriTwo Rental.</h2>
-
-          <div class="sk-grid">
-            <div class="sk-item">
-              <h3>Wilayah Layanan</h3>
-              <p>Penjemputan dari Kota Payakumbuh, Kabupaten Lima Puluh Kota, Bukittinggi, dan area sekitar. Tujuan perjalanan bebas tanpa batas wilayah.</p>
+      <section class="section section--sand" id="syarat">
+        <div class="section-inner">
+          <h2>Ringkasan syarat &amp; ketentuan.</h2>
+          <div class="terms-list">
+            <div>
+              <h3>Layanan</h3>
+              <p>Mobil selalu dengan sopir, tidak ada lepas kunci. Siap 24 jam.</p>
             </div>
-            <div class="sk-item">
+            <div>
+              <h3>Wilayah</h3>
+              <p>Jemput di Payakumbuh, Kabupaten Lima Puluh Kota, dan sekitarnya. Tujuan bebas ke mana saja.</p>
+            </div>
+            <div>
+              <h3>Paket dan harga</h3>
+              <p>Harga dihitung per hari. Paket All in one sudah termasuk bensin dan tol. Paket Mobil dan sopir: bensin diisi penuh sebelum berangkat dan dikembalikan seperti semula saat pulang, tol di luar harga.</p>
+            </div>
+            <div>
+              <h3>Pembayaran</h3>
+              <p>DP untuk booking. Pelunasan paling lambat sebelum mobil berangkat dari base di hari H, tidak bisa di tujuan atau di tengah perjalanan.</p>
+            </div>
+            <div>
               <h3>Pemesanan</h3>
-              <p>Pemesanan dianggap sah setelah tim TriTwo Rental memberikan konfirmasi ketersediaan armada, sopir, waktu, dan titik jemput melalui WhatsApp.</p>
+              <p>Pesanan sah setelah kami konfirmasi jadwal, titik jemput, dan tujuan lewat WhatsApp.</p>
             </div>
-            <div class="sk-item">
-              <h3>Tarif & Pembayaran</h3>
-              <p>Tarif dihitung per hari sudah termasuk sopir. BBM, tol, dan parkir ditanggung penyewa. Tarif dapat berubah untuk perjalanan jarak jauh atau hari libur nasional.</p>
-            </div>
-            <div class="sk-item">
-              <h3>Pembatalan</h3>
-              <p>Pembatalan lebih dari 24 jam sebelum keberangkatan tidak dikenakan biaya. Pembatalan kurang dari 24 jam atau tidak hadir tanpa konfirmasi dapat dikenakan biaya.</p>
-            </div>
-            <div class="sk-item">
-              <h3>Tanggung Jawab Penyewa</h3>
-              <p>Penyewa bertanggung jawab atas kerusakan kendaraan akibat kelalaian, kehilangan barang pribadi, dan pelanggaran hukum selama menggunakan layanan.</p>
-            </div>
-            <div class="sk-item">
-              <h3>Jaminan Tepat Waktu</h3>
-              <p>Bila sopir terlambat tanpa alasan yang dapat dipertanggungjawabkan, pelanggan berhak mendapatkan pengembalian biaya sewa. Tidak berlaku untuk force majeure.</p>
-            </div>
-            <div class="sk-item">
-              <h3>Program Poin</h3>
-              <p>Setiap pembayaran mendapat poin 10% yang dapat digunakan sebagai potongan harga di transaksi berikutnya. Poin tidak dapat diuangkan secara tunai.</p>
-            </div>
-            <div class="sk-item">
+            <div>
               <h3>Privasi</h3>
-              <p>Data pribadi pelanggan hanya digunakan untuk keperluan operasional dan tidak dibagikan kepada pihak ketiga tanpa persetujuan pelanggan.</p>
+              <p>Data pemesan hanya dipakai untuk keperluan perjalanan dan tidak dibagikan ke pihak lain tanpa persetujuan.</p>
             </div>
           </div>
-
-          <p class="sk-full-link">Baca versi lengkap di <a href="syarat-ketentuan.html" target="_blank">halaman Syarat & Ketentuan</a>.</p>
+          <p class="lead" style="margin-top: 40px">Versi lengkap ada di <a class="text-link" href="syarat-ketentuan.html">halaman Syarat &amp; Ketentuan</a>.</p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <strong>TriTwo Rental</strong>
-      <span>Rental Mobil dengan Sopir | Payakumbuh & Kab Lima Puluh Kota</span>
-      <a href="syarat-ketentuan.html" style="color: rgba(255,255,255,0.55); font-size: 0.85rem;">Syarat & Ketentuan</a>
+      <img src="assets/logo-putih.svg" alt="Tri Two Rental" />
+      <span>Rental mobil dengan sopir, siap 24 jam. Payakumbuh, Sumatera Barat.</span>
+      <nav class="footer-links" aria-label="Tautan">
+        <a href="https://wa.me/6282170276076" target="_blank" rel="noopener">WhatsApp 0821 7027 6076</a>
+        <a href="https://www.instagram.com/tritworental/" target="_blank" rel="noopener">@tritworental</a>
+        <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
+      </nav>
     </footer>
 
     <script src="script.js"></script>

@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless=new \
   --screenshot="$SCRIPT_DIR/instagram-feed.png" \
-  --window-size=1080,1400 \
+  --window-size=1080,1350 --virtual-time-budget=5000 \
   --hide-scrollbars \
   --no-sandbox \
   --disable-gpu \

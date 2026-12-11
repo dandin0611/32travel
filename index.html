@@ -3,38 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TriTwo Rental | Rental Mobil dengan Sopir Payakumbuh & Lima Puluh Kota</title>
+    <title>Tri Two Rental | Rental Mobil dengan Sopir 24 Jam di Payakumbuh</title>
     <meta
       name="description"
-      content="TriTwo Rental melayani rental mobil dengan sopir di Payakumbuh dan Kabupaten Lima Puluh Kota. Sopir berpengalaman, armada bersih, tepat waktu atau uang kembali."
+      content="Tri Two Rental: rental mobil dengan sopir, siap 24 jam, berangkat dari Payakumbuh dan sekitarnya. Tujuan bebas ke mana saja, termasuk antar jemput Bandara BIM Padang dan Pekanbaru."
     />
-    <link rel="icon" type="image/png" href="assets/logo.png" />
-    <link rel="apple-touch-icon" href="assets/logo.png" />
-    <link rel="preconnect" href="https://images.unsplash.com" />
+    <meta name="theme-color" content="#073a31" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="TriTwo Travel">
-        <span class="brand-mark">
-          <img src="assets/logo_white.svg" alt="" />
-        </span>
-        <span>
-          <strong>TriTwo Rental</strong>
-          <small>Payakumbuh & Lima Puluh Kota</small>
-        </span>
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#home" aria-label="Tri Two Rental">
+        <img src="assets/logo-putih.svg" alt="Tri Two Rental" />
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
         <a href="#layanan">Layanan</a>
+        <a href="#paket">Paket</a>
+        <a href="#cara-pesan">Cara Pesan</a>
         <a href="#area">Area</a>
-        <a href="#harga">Harga</a>
-        <a href="#poin">Poin</a>
         <a href="booking.html">Pesan</a>
       </nav>
 
       <div class="header-right">
-        <a class="header-action" href="booking.html">Booking</a>
+        <a class="header-action" href="booking.html">Pesan Sekarang</a>
         <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
           <span></span>
           <span></span>
@@ -46,113 +43,133 @@
     <main>
       <section class="hero" id="home">
         <div class="hero-media" aria-hidden="true">
-          <img
-            src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1800&q=85"
-            alt=""
-          />
+          <img src="assets/foto/kelok-sembilan.jpg" alt="" />
         </div>
-        <div class="hero-overlay"></div>
 
         <div class="hero-content">
-          <p class="eyebrow">Payakumbuh & Kab Lima Puluh Kota</p>
-          <h1>Rental mobil dengan sopir, siap antar ke mana pun.</h1>
+          <h1>Rental mobil dengan sopir, siap <span class="hl">24 jam</span>.</h1>
           <p class="hero-copy">
-            Armada bersih, sopir berpengalaman, dan poin 10% di setiap
-            pembayaran. Kalau kami tidak tepat waktu, uang kembali.
+            Berangkat dari <strong>Payakumbuh dan sekitarnya</strong>, tujuan bebas ke mana saja.
+            Sopir hafal rute Sumatera Barat, Avanza terawat dan nyaman, harga bersahabat.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="booking.html">Pesan Sekarang</a>
-            <a class="button secondary" href="#layanan">Lihat Layanan</a>
+            <a class="button primary" href="booking.html">Pesan lewat WhatsApp</a>
+            <a class="button secondary" href="#paket">Lihat paket</a>
           </div>
+          <ul class="hero-facts">
+            <li><strong>24 jam</strong> kapan pun kamu berangkat</li>
+            <li><strong>Dengan sopir</strong> tanpa lepas kunci</li>
+            <li><strong>Tujuan bebas</strong> dari Payakumbuh</li>
+          </ul>
         </div>
-
-        <aside class="trust-panel" aria-label="Keunggulan utama">
-          <div>
-            <span class="metric">100%</span>
-            <p>Tepat waktu atau uang kembali</p>
-          </div>
-          <div>
-            <span class="metric">10%</span>
-            <p>Poin setiap pembayaran</p>
-          </div>
-          <div>
-            <span class="metric">2</span>
-            <p>Wilayah layanan Payakumbuh & Kab Lima Puluh Kota</p>
-          </div>
-        </aside>
       </section>
 
-      <section class="section intro" id="layanan">
-        <div class="section-heading">
-          <p class="eyebrow">Layanan</p>
+      <section class="section section--mint" id="layanan">
+        <div class="section-inner">
           <h2>Mobil dan sopir siap, tinggal bilang mau ke mana.</h2>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <span class="service-icon">H</span>
-            <h3>Rental Harian</h3>
-            <p>
-              Sewa mobil per hari dengan sopir untuk aktivitas di dalam kota,
-              keperluan kantor, belanja, atau urusan keluarga.
-            </p>
-          </article>
-          <article class="service-card">
-            <span class="service-icon">J</span>
-            <h3>Antar Jemput</h3>
-            <p>
-              Antar jemput ke bandara, terminal, atau tujuan luar kota dengan
-              sopir yang hafal jalan di Payakumbuh dan Lima Puluh Kota.
-            </p>
-          </article>
-          <article class="service-card">
-            <span class="service-icon">W</span>
-            <h3>Wisata & Event</h3>
-            <p>
-              Perjalanan wisata keluarga, acara pernikahan, rapat, atau
-              kunjungan ke objek wisata di seputar Lima Puluh Kota.
-            </p>
-          </article>
+          <p class="lead">
+            Satu mobil, satu sopir yang kenal jalan. Kamu cukup duduk tenang sampai tujuan.
+          </p>
+          <div class="service-list">
+            <div>
+              <span class="service-num">01</span>
+              <h3>Antar jemput bandara</h3>
+              <p>
+                Ke dan dari Bandara Internasional Minangkabau (BIM) Padang atau Bandara Pekanbaru.
+                Penerbangan malam atau dini hari tetap kami jemput.
+              </p>
+            </div>
+            <div>
+              <span class="service-num">02</span>
+              <h3>Wisata keluarga</h3>
+              <p>
+                Lembah Harau, Kelok 9, Bukittinggi, Danau Singkarak, sampai Pagaruyung.
+                Sopir yang mengatur rute, kamu menikmati perjalanan.
+              </p>
+            </div>
+            <div>
+              <span class="service-num">03</span>
+              <h3>Acara dan keperluan harian</h3>
+              <p>
+                Acara keluarga, urusan kantor, atau perjalanan rombongan kecil.
+                Sewa dihitung per hari.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="area-section" id="area">
-        <div class="area-grid">
-          <div class="area-info">
-            <p class="eyebrow">Area Layanan</p>
-            <h2>Titik jemput fleksibel, tujuan bebas ke mana pun.</h2>
-            <div class="area-columns">
-              <div class="area-block">
-                <h3>Wilayah penjemputan</h3>
-                <p>
-                  Kami menjemput dari titik mana pun selama masih berada di
-                  dalam cakupan wilayah berikut:
-                </p>
-                <ul class="area-list">
-                  <li>Kota Payakumbuh</li>
-                  <li>Kabupaten Lima Puluh Kota</li>
-                  <li>Bukittinggi</li>
-                  <li>Area sekitar terdekat</li>
-                </ul>
+      <section class="section section--sand" id="paket">
+        <div class="section-inner paket-wrap">
+          <div class="paket-photo">
+            <img src="assets/foto/lembah-harau.jpg" alt="Sawah dan tebing Lembah Harau, Lima Puluh Kota" />
+          </div>
+          <div>
+            <h2>Dua paket, dihitung per hari.</h2>
+            <p class="lead">Pilih yang paling pas dengan rencana perjalananmu.</p>
+            <div class="paket-list">
+              <div class="paket">
+                <h3>All in one</h3>
+                <p>Mobil, sopir, <strong>bensin, dan tol sudah termasuk</strong>. Kamu tidak perlu memikirkan biaya di jalan.</p>
               </div>
-              <div class="area-block">
-                <h3>Tujuan perjalanan</h3>
+              <div class="paket">
+                <h3>Mobil dan sopir</h3>
                 <p>
-                  Anda bebas pergi ke mana pun.
+                  Bensin dan tol di luar harga. Bensin <strong>diisi penuh sebelum berangkat</strong>,
+                  lalu saat pulang dikembalikan seperti semula.
                 </p>
-                <ul class="area-list">
-                  <li>Bandara Internasional Minangkabau (BIM)</li>
-                  <li>Pekanbaru (PKU)</li>
-                  <li>Jambi</li>
-                  <li>Kota lainnya di Sumatera</li>
-                </ul>
+              </div>
+            </div>
+            <p class="paket-note">
+              Mobil kami Toyota Avanza yang terawat dan nyaman. Tanya harga untuk tanggal dan tujuanmu lewat WhatsApp.
+            </p>
+            <div class="hero-actions">
+              <a class="button dark" href="booking.html">Tanya harga</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--green" id="cara-pesan">
+        <div class="section-inner">
+          <h2>Pesan dalam tiga langkah.</h2>
+          <p class="lead">Semua lewat WhatsApp, tanpa aplikasi tambahan.</p>
+          <ol class="steps">
+            <li>
+              <h3>Kirim detail perjalanan</h3>
+              <p>Tanggal, jam berangkat, titik jemput, tujuan, dan paket yang kamu pilih.</p>
+            </li>
+            <li>
+              <h3>Bayar DP</h3>
+              <p>DP untuk mengunci jadwal. Pesanan sah setelah kami konfirmasi lewat WhatsApp.</p>
+            </li>
+            <li>
+              <h3>Lunasi sebelum berangkat</h3>
+              <p>Pelunasan paling lambat sebelum mobil berangkat dari base di hari H. Pembayaran tidak bisa dilakukan di tujuan atau di tengah perjalanan.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--mint" id="area">
+        <div class="section-inner area-grid">
+          <div>
+            <h2>Jemput di sekitar Payakumbuh, tujuan bebas.</h2>
+            <div class="area-columns">
+              <div>
+                <h3>Titik jemput</h3>
+                <p>Kota Payakumbuh, Kabupaten Lima Puluh Kota, dan wilayah sekitarnya.</p>
+              </div>
+              <div>
+                <h3>Tujuan</h3>
+                <p>Bebas ke mana saja: Bandara BIM Padang, Pekanbaru, Bukittinggi, Padang, Danau Singkarak, dan kota lain di Sumatera.</p>
               </div>
             </div>
           </div>
-
-          <div class="area-map-panel">
+          <div class="area-map">
             <iframe
               src="https://maps.google.com/maps?q=Payakumbuh,Sumatera+Barat&z=10&output=embed"
-              title="Peta area layanan Payakumbuh dan Lima Puluh Kota"
+              title="Peta Payakumbuh, Sumatera Barat"
               allowfullscreen
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -161,88 +178,34 @@
         </div>
       </section>
 
-      <section class="section pricing" id="harga">
-        <div class="section-heading section-heading--center">
-          <h2>Tarif rental dengan sopir.</h2>
+      <section class="closing">
+        <div class="closing-media" aria-hidden="true">
+          <img src="assets/foto/kelok-sembilan.jpg" alt="" />
         </div>
-        <div class="pricing-grid">
-          <article class="pricing-card">
-            <p class="pricing-type">Rental Harian</p>
-            <div class="pricing-rate">Rp 500.000</div>
-            <p class="pricing-note">per hari · sudah termasuk sopir</p>
-            <div class="pricing-breakdown">
-              <div>
-                <span>Sewa mobil</span>
-                <strong>Rp 350.000</strong>
-              </div>
-              <div>
-                <span>Biaya sopir</span>
-                <strong>Rp 150.000</strong>
-              </div>
-            </div>
-            <ul class="check-list">
-              <li>Toyota Avanza, kapasitas 6–7 orang</li>
-              <li>Bebas dipakai seharian penuh</li>
-              <li>BBM ditanggung penyewa</li>
-            </ul>
-          </article>
-          <article class="pricing-card">
-            <p class="pricing-type">Bandara Padang (BIM)</p>
-            <div class="pricing-rate">Rp 600.000</div>
-            <p class="pricing-note">sekali jalan · sopir & BBM sudah termasuk</p>
-            <ul class="check-list">
-              <li>Toyota Avanza, kapasitas 6–7 orang</li>
-              <li>±103 km · sekitar 2,5–3,5 jam</li>
-              <li>Tol & parkir ditanggung penyewa</li>
-            </ul>
-          </article>
-          <article class="pricing-card">
-            <p class="pricing-type">Bandara Pekanbaru (PKU)</p>
-            <div class="pricing-rate">Rp 800.000</div>
-            <p class="pricing-note">sekali jalan · sopir & BBM sudah termasuk</p>
-            <ul class="check-list">
-              <li>Toyota Avanza, kapasitas 6–7 orang</li>
-              <li>±185 km · sekitar 4–5 jam</li>
-              <li>Tol & parkir ditanggung penyewa</li>
-            </ul>
-          </article>
-        </div>
-        <p class="pricing-cta">Harga dapat berubah sesuai titik jemput. <a href="booking.html">Hubungi kami</a> untuk penawaran terbaik.</p>
-      </section>
-
-      <section class="section rewards" id="poin">
-        <div class="reward-visual">
-          <img
-            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85"
-            alt="Mobil untuk layanan travel dan rental"
-          />
-        </div>
-        <div class="reward-copy">
-          <p class="eyebrow">TriTwo Points</p>
-          <h2>Setiap bayar, dapat poin 10%.</h2>
-          <p>
-            Kumpulkan poin dari setiap sewa mobil atau perjalanan. Semakin
-            sering memakai TriTwo Rental, semakin terasa hematnya.
-          </p>
-          <ul class="check-list">
-            <li>Poin dari setiap pembayaran rental</li>
-            <li>Bisa dipakai untuk potongan sewa berikutnya</li>
-            <li>Riwayat poin dicatat jelas setelah transaksi</li>
-          </ul>
+        <div class="closing-content">
+          <h2>Jam berapa pun kamu berangkat, <span class="hl">kami siap</span>.</h2>
+          <p>Ceritakan rencana perjalananmu, kami bantu atur jadwalnya.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://wa.me/6282170276076?text=Halo%20Tri%20Two%20Rental%2C%20saya%20mau%20tanya%20jadwal%20dan%20harga." target="_blank" rel="noopener">Chat WhatsApp</a>
+            <a class="button secondary" href="https://www.instagram.com/tritworental/" target="_blank" rel="noopener">@tritworental</a>
+          </div>
         </div>
       </section>
-
-      <section class="guarantee">
-        <p>Value utama kami</p>
-        <h2>Tepat waktu atau uang kembali.</h2>
-      </section>
-
     </main>
 
     <footer class="site-footer">
-      <strong>TriTwo Rental</strong>
-      <span>Rental Mobil dengan Sopir | Payakumbuh & Kab Lima Puluh Kota</span>
-      <a href="syarat-ketentuan.html" style="color: rgba(255,255,255,0.55); font-size: 0.85rem;">Syarat & Ketentuan</a>
+      <img src="assets/logo-putih.svg" alt="Tri Two Rental" />
+      <span>Rental mobil dengan sopir, siap 24 jam. Payakumbuh, Sumatera Barat.</span>
+      <nav class="footer-links" aria-label="Tautan">
+        <a href="https://wa.me/6282170276076" target="_blank" rel="noopener">WhatsApp 0821 7027 6076</a>
+        <a href="https://www.instagram.com/tritworental/" target="_blank" rel="noopener">@tritworental</a>
+        <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
+      </nav>
+      <p class="footer-credit">
+        Foto: Kelok 9 oleh ihsanadity (CC0); Lembah Harau oleh
+        <a href="https://www.flickr.com/people/fitri-agung" target="_blank" rel="noopener">fitri-agung</a>
+        (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>), lewat Wikimedia Commons.
+      </p>
     </footer>
 
     <script src="script.js"></script>

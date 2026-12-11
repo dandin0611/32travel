@@ -1087,3 +1087,34 @@ textarea:focus {
 [hidden] {
   display: none !important;
 }
+
+/* Poin di landing page */
+.poin-wrap {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(28px, 6vw, 80px);
+  align-items: center;
+}
+
+.poin-angka {
+  color: var(--green);
+  font-size: clamp(6rem, 16vw, 12rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.hl-green {
+  color: var(--green);
+}
+
+#poin .lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .poin-wrap {
+    grid-template-columns: 1fr;
+  }
+}

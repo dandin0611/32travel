@@ -41,20 +41,20 @@
       <div class="app-narrow">
         <h1>Daftar</h1>
         <p class="lead">Cukup nama, nomor WhatsApp, dan password. Setiap pembayaran dapat poin 10%.</p>
-        <form class="app-form" id="daftarForm" novalidate>
+        <form class="app-form" id="daftarForm" method="post" action="daftar.html" autocomplete="on" novalidate>
           <label>
             Nama
             <input type="text" name="nama" autocomplete="name" placeholder="Nama kamu" required />
           </label>
           <label>
             Nomor WhatsApp
-            <input type="tel" name="wa" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required />
+            <input type="tel" id="wa" name="wa" inputmode="tel" autocomplete="username" placeholder="0812 3456 7890" required />
           </label>
           <p class="hint">Nomor ini dipakai untuk masuk dan untuk kami hubungi.</p>
           <label>
               Buat password
               <span class="pw-wrap">
-                <input type="password" name="password" autocomplete="new-password" required minlength="6" />
+                <input type="password" id="password" name="password" autocomplete="new-password" required minlength="6" />
                 <button type="button" class="pw-toggle">Lihat</button>
               </span>
             </label>

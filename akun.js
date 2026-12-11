@@ -18,6 +18,15 @@ function tujuanSetelahLogin(user) {
   return user.is_admin ? "admin.html" : "akun.html";
 }
 
+// Minta browser (Chrome, Safari, dll.) menyimpan nomor/email + password agar terisi otomatis lain kali.
+async function simpanKeBrowser(id, password) {
+  try {
+    if (window.PasswordCredential && navigator.credentials?.store) {
+      await navigator.credentials.store(new PasswordCredential({ id, password }));
+    }
+  } catch {}
+}
+
 function showMsg(text, ok) {
   const m = $("msg");
   if (!m) return;
@@ -45,6 +54,7 @@ if (loginForm) {
     btn.disabled = true;
     try {
       const r = await api("/api/auth?a=login", { wa: f.get("wa"), password: f.get("password") });
+      await simpanKeBrowser(String(f.get("wa")).trim(), f.get("password"));
       location.href = tujuanSetelahLogin(r.user);
     } catch (err) {
       showMsg(err.message);
@@ -65,6 +75,7 @@ if (daftarForm) {
     btn.disabled = true;
     try {
       const r = await api("/api/auth?a=daftar", { nama: f.get("nama"), wa: f.get("wa"), password: f.get("password") });
+      await simpanKeBrowser(String(f.get("wa")).trim(), f.get("password"));
       location.href = tujuanSetelahLogin(r.user);
     } catch (err) {
       showMsg(err.message);

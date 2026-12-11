@@ -82,7 +82,12 @@ $("tabs").addEventListener("click", (e) => {
   if (!t) return;
   aktif = t.dataset.status;
   document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("is-active", x === t));
-  muat();
+  $("logoutBtn").addEventListener("click", async () => {
+  await api("/api/auth?a=logout", {}).catch(() => {});
+  location.href = "login.html";
+});
+
+muat();
 });
 
 $("list").addEventListener("click", async (e) => {
@@ -102,7 +107,12 @@ $("list").addEventListener("click", async (e) => {
   b.disabled = true;
   try {
     const r = await api("/api/admin?a=status", data);
-    await muat();
+    await $("logoutBtn").addEventListener("click", async () => {
+  await api("/api/auth?a=logout", {}).catch(() => {});
+  location.href = "login.html";
+});
+
+muat();
     msg(
       aksi === "selesai"
         ? `Pesanan #${id} selesai. Pelanggan dapat +${rupiah(r.poin_didapat)} poin.`
@@ -113,6 +123,11 @@ $("list").addEventListener("click", async (e) => {
     msg(err.message);
     b.disabled = false;
   }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  await api("/api/auth?a=logout", {}).catch(() => {});
+  location.href = "login.html";
 });
 
 muat();

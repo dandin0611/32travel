@@ -41,15 +41,15 @@
       <div class="app-narrow">
         <h1>Masuk</h1>
         <p class="lead">Masuk untuk pesan perjalanan, lihat riwayat, dan cek poin kamu.</p>
-        <form class="app-form" id="loginForm" novalidate>
+        <form class="app-form" id="loginForm" method="post" action="login.html" autocomplete="on" novalidate>
           <label>
             Nomor WhatsApp
-            <input type="text" name="wa" autocomplete="username" autocapitalize="off" placeholder="0812 3456 7890" required />
+            <input type="text" id="wa" name="wa" autocomplete="username" autocapitalize="off" placeholder="0812 3456 7890" required />
           </label>
           <label>
               Password
               <span class="pw-wrap">
-                <input type="password" name="password" autocomplete="current-password" required minlength="6" />
+                <input type="password" id="password" name="password" autocomplete="current-password" required minlength="6" />
                 <button type="button" class="pw-toggle">Lihat</button>
               </span>
             </label>

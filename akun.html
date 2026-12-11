@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akun Saya | Tri Two Rental</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#073a31" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header is-solid" id="siteHeader">
+      <a class="brand" href="index.html" aria-label="Tri Two Rental">
+        <img src="assets/logo-putih.svg" alt="Tri Two Rental" />
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#paket">Paket</a>
+        <a href="index.html#cara-pesan">Cara Pesan</a>
+        <a href="index.html#area">Area</a>
+        <a href="booking.html">Pesan</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="header-action" id="authLink" href="login.html">Login</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-page">
+      <div class="app-narrow" id="akunApp">
+        <h1 id="halo">Halo</h1>
+        <div class="saldo">
+          Poin kamu
+          <span class="saldo-angka" id="saldo">0</span>
+          <p>1 poin = potongan Rp1 untuk sewa berikutnya. Kamu dapat poin 10% dari setiap pembayaran.</p>
+        </div>
+
+        <div class="app-actions">
+          <a class="button primary" href="booking.html">Pesan perjalanan</a>
+        </div>
+
+        <section class="app-section">
+          <h2>Perjalanan berikutnya</h2>
+          <div id="berikutnya"><p class="empty">Memuat...</p></div>
+        </section>
+
+        <section class="app-section">
+          <h2>Riwayat perjalanan</h2>
+          <div id="riwayat"></div>
+        </section>
+
+        <section class="app-section">
+          <h2>Riwayat poin</h2>
+          <div id="poin"></div>
+        </section>
+
+        <div class="app-actions">
+          <a class="button ghost" id="adminLink" href="admin.html" hidden>Halaman admin</a>
+          <button class="button ghost" id="logoutBtn" type="button">Keluar</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <img src="assets/logo-putih.svg" alt="Tri Two Rental" />
+      <span>Rental mobil dengan sopir, siap 24 jam. Payakumbuh, Sumatera Barat.</span>
+      <nav class="footer-links" aria-label="Tautan">
+        <a href="https://wa.me/6282170276076" target="_blank" rel="noopener">WhatsApp 0821 7027 6076</a>
+        <a href="https://www.instagram.com/tritworental/" target="_blank" rel="noopener">@tritworental</a>
+        <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
+      </nav>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="akun.js"></script>
+  </body>
+</html>

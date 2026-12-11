@@ -22,26 +22,109 @@ if (siteHeader && !siteHeader.classList.contains("is-solid")) {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
+// ---------- Akun ----------
+async function api(path, data) {
+  let res;
+  try {
+    res = await fetch(path, {
+    method: data ? "POST" : "GET",
+    headers: data ? { "Content-Type": "application/json" } : {},
+    body: data ? JSON.stringify(data) : undefined,
+    credentials: "same-origin",
+    });
+  } catch {
+    throw Object.assign(new Error("Koneksi internet bermasalah. Coba lagi."), { status: 0 });
+  }
+  let json = {};
+  try {
+    json = await res.json();
+  } catch {}
+  if (!res.ok) throw Object.assign(new Error(json.error || "Terjadi kesalahan. Coba lagi."), { status: res.status });
+  return json;
+}
+window.api = api;
+
+window.sesiSiap = api("/api/auth?a=me")
+  .then((r) => r)
+  .catch(() => ({ user: null }));
+
+window.sesiSiap.then(({ user }) => {
+  const link = document.getElementById("authLink");
+  if (link && user) {
+    link.textContent = "Akun Saya";
+    link.href = user.is_admin ? "admin.html" : "akun.html";
+  }
+});
+
+// ---------- Booking ----------
 const bookingForm = document.querySelector("#bookingForm");
 
-bookingForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
+if (bookingForm) {
+  let user = null;
+  window.sesiSiap.then((r) => {
+    user = r.user;
+    if (!user) return;
+    document.getElementById("loginNote")?.setAttribute("hidden", "");
+    const nama = bookingForm.querySelector('[name="nama"]');
+    if (nama && !nama.value) nama.value = user.nama;
+    if (r.saldo > 0) {
+      document.getElementById("poinRow")?.removeAttribute("hidden");
+      document.getElementById("poinSaldo").textContent = r.saldo.toLocaleString("id-ID");
+    }
+  });
 
-  const data = new FormData(bookingForm);
-  const message = [
-    "Halo Tri Two Rental, saya mau pesan mobil dengan sopir.",
-    "",
-    `Nama: ${data.get("nama")}`,
-    `Keperluan: ${data.get("layanan")}`,
-    `Paket: ${data.get("paket")}`,
-    `Jumlah hari: ${data.get("hari")}`,
-    `Tanggal berangkat: ${data.get("tanggal")}`,
-    `Jam berangkat: ${data.get("jam")}`,
-    `Titik jemput: ${data.get("jemput")}`,
-    `Tujuan: ${data.get("tujuan")}`,
-    `Catatan: ${data.get("catatan") || "-"}`,
-  ].join("\n");
+  bookingForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(bookingForm);
+    const msg = document.getElementById("bookMsg");
+    const button = bookingForm.querySelector('button[type="submit"]');
+    const pakaiPoin = data.get("pakai_poin") === "on";
 
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-});
+    const lines = [
+      "Halo Tri Two Rental, saya mau pesan mobil dengan sopir.",
+      "",
+      `Nama: ${data.get("nama")}`,
+      `Keperluan: ${data.get("layanan")}`,
+      `Paket: ${data.get("paket")}`,
+      `Jumlah hari: ${data.get("hari")}`,
+      `Tanggal berangkat: ${data.get("tanggal")}`,
+      `Jam berangkat: ${data.get("jam")}`,
+      `Titik jemput: ${data.get("jemput")}`,
+      `Tujuan: ${data.get("tujuan")}`,
+      `Catatan: ${data.get("catatan") || "-"}`,
+    ];
+
+    // Buka tab lebih dulu supaya tidak diblokir browser setelah menunggu server.
+    const tab = window.open("", "_blank");
+
+    if (user) {
+      button.disabled = true;
+      try {
+        const r = await api("/api/pesan", {
+          layanan: data.get("layanan"),
+          paket: data.get("paket"),
+          hari: data.get("hari"),
+          tanggal: data.get("tanggal"),
+          jam: data.get("jam"),
+          jemput: data.get("jemput"),
+          tujuan: data.get("tujuan"),
+          catatan: data.get("catatan"),
+          pakai_poin: pakaiPoin,
+        });
+        lines.splice(1, 0, `No. pesanan: #${r.id}`);
+        if (pakaiPoin) lines.push("Saya mau pakai poin untuk potongan.");
+        msg.className = "msg wide is-ok";
+        msg.innerHTML = `Pesanan #${r.id} tersimpan. Lihat di <a class="text-link" href="akun.html">Akun Saya</a>.`;
+      } catch (e) {
+        msg.className = "msg wide is-error";
+        msg.textContent = `${e.message} Pesan tetap dikirim lewat WhatsApp.`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    if (tab) tab.location.href = url;
+    else window.location.href = url;
+  });
+}
